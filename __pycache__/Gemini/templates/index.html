@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gemini App</title>
+</head>
+<body>
+    <h2>Gemini Prompt Sender</h2>
+
+    <textarea id="prompt" rows="6" cols="50"></textarea><br><br>
+    <button onclick="sendPrompt()">Send Prompt</button>
+
+    <h3>Response:</h3>
+    <pre id="output"></pre>
+
+<script>
+async function sendPrompt() {
+    const prompt = document.getElementById("prompt").value;
+
+    const response = await fetch("/ask", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({prompt})
+    });
+
+    const data = await response.json();
+    document.getElementById("output").innerText =
+        data.success ? data.response : "Error: " + data.error;
+}
+</script>
+</body>
+</html>
