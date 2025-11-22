@@ -2,17 +2,13 @@ import os
 import textwrap
 from PIL import Image
 import google.generativeai as genai
-from reportlab.lib.pagesizes import letter
-from reportlab.pdfgen import canvas
-from reportlab.lib.utils import ImageReader
 
 # --- CONFIGURATION ---
 # Replace with your actual API key or set it as an environment variable
 API_KEY = os.getenv("GOOGLE_API_KEY", "YOUR_API_KEY_HERE")
 OUTPUT_FILENAME = "smart_analysis.pdf"
 
-# Configure Gemini
-genai.configure(api_key=API_KEY)
+
 
 def analyze_image(image_path):
     """
